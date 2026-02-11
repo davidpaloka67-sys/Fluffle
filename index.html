@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Danushk ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; touch-action: manipulation; }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef2;
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        #container { width: 90%; max-width: 400px; padding: 20px; z-index: 1; }
+        img { width: 100%; max-width: 250px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        h1 { color: #d63384; font-size: 1.5rem; margin: 20px 0; min-height: 3em; }
+        .buttons-wrapper { display: flex; justify-content: center; align-items: center; gap: 20px; height: 100px; position: relative; }
+        button { padding: 15px 30px; font-size: 1.1rem; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+        #po-btn { background-color: #ff4d6d; color: white; }
+        #jo-btn {
+            background-color: #888; color: white; position: fixed; 
+            white-space: nowrap; z-index: 999; transition: all 0.15s ease-out;
+            left: 50%; /* Initial center-ish positioning */
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <img id="main-gif" src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Y4Mmt1YmxkNHR6bmk2ZnV1NnBvNW50OXMxejFwZm9lbWVscW1zdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L95W4wv8nnb9K/giphy.gif" alt="Please?">
+        <h1 id="question">Will you be my Valentine Danushk?</h1>
+        <div class="buttons-wrapper">
+            <button id="po-btn" onclick="celebrate()">Po</button>
+            <button id="jo-btn">Jo</button>
+        </div>
+    </div>
+
+    <script>
+        const joBtn = document.getElementById('jo-btn');
+        const poBtn = document.getElementById('po-btn');
+        const mainGif = document.getElementById('main-gif');
+        const question = document.getElementById('question');
+        
+        const phrases = ["beb!😡", "Hik🫸", "mos shtyp ma jo", "ihhh", "Jo"];
+        let phraseIndex = 0;
+        let pageStartTime = Date.now();
+
+        function moveButton() {
+            // Cycle through your custom phrases
+            joBtn.innerText = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+
+            // Strict screen boundaries so it stays on the phone screen
+            const padding = 60; 
+            const maxX = window.innerWidth - joBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - joBtn.offsetHeight - padding;
+
+            const randomX = Math.max(padding/2, Math.random() * maxX);
+            const randomY = Math.max(padding/2, Math.random() * maxY);
+
+            joBtn.style.left = `${randomX}px`;
+            joBtn.style.top = `${randomY}px`;
+            joBtn.style.margin = '0'; // Clear initial margin
+        }
+
+        // Interaction triggers
+        joBtn.addEventListener('mouseover', moveButton);
+        joBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault(); 
+            moveButton();
+        });
+
+        function celebrate() {
+            // ANTI-PREFETCH CHECK: Page must be open for at least 2 seconds 
+            // This stops the link from "auto-clicking" when sent in chats
+            if (Date.now() - pageStartTime < 2000) return;
+
+            // Success GIF and Message
+            mainGif.src = "https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHU0dzA0Z3ZueXJmNG9qNHJpYnpsazhxbGk0M2R4MzlrcjVnYzZkdiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/TdfyKrN7HGTIY/giphy.gif";
+            question.innerText = "Hihihihi, tdu summmm!! 🌹";
+            
+            joBtn.style.display = 'none';
+            poBtn.style.transform = "scale(1.5)";
+
+            // Confetti Explosion
+            const duration = 5 * 1000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({ ...defaults, particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } });
+            }, 250);
+        }
+    </script>
+</body>
+</html>
